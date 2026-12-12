@@ -1,0 +1,19 @@
+name: $(TeamProject)_$(Build.DefinitionName)_$(SourceBranchName)_$(Date:yyyyMMdd)$(Rev:.r)
+
+trigger:
+  branches:
+    include:
+    - 'master'
+
+pool: DrillWise
+
+resources:
+  repositories:
+  - repository: ci
+    type: git
+    name: 'ARDVARC Server/onboard-ci'
+    ref: master
+    
+jobs:
+- template: build/templates/env.tmpl.yml@ci
+      
